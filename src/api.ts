@@ -106,6 +106,12 @@ export interface LineContact {
   seen_at: string
 }
 
+// d2r-linebot 近 30 天的查詢統計，日期為台灣時間
+export interface QueryStats {
+  daily: { stat_date: string; query_count: number; user_count: number }[]
+  top: { query_text: string; query_count: number }[]
+}
+
 const enc = encodeURIComponent
 
 export const api = {
@@ -128,6 +134,7 @@ export const api = {
   alertProps: (item: string) => request<PropsLookup>('GET', `/alerts/props?${new URLSearchParams({ item })}`),
   checkAlerts: () => request<{ message: string }>('POST', '/alerts/check'),
   contacts: () => request<LineContact[]>('GET', '/contacts'),
+  queryStats: () => request<QueryStats>('GET', '/queries'),
   values: () => request<PriceValue[]>('GET', '/values'),
   setValue: (v: PriceValue) => request<PriceValue>('PUT', `/values/${enc(v.combo)}/${enc(v.name)}`, { value: v.value }),
   removeValue: (combo: string, name: string) =>
