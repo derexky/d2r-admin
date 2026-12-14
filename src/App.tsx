@@ -27,7 +27,6 @@ const TABLE_LABELS: Record<string, string> = {
   monsters: '怪物',
   monster_levels: '怪物等級數值',
   ias_breakpoints: 'IAS 斷點',
-  crafted_items: '合成裝備',
   announcements: '公告',
   trades: '交易',
 }
