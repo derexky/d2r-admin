@@ -9,3 +9,5 @@ RUN npm run build
 FROM nginx:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
+# The NAS share strips other-read from the source, and public/ files are copied as-is, so nginx workers could not read them
+RUN chmod -R a+rX /usr/share/nginx/html
